@@ -17,8 +17,8 @@
 
 - Keep the manifest's `generator_class` equal to the class name in `generator.py`.
 - Keep node input order and labels aligned: Hi3D expects the front reference image and coarse mesh.
-- Modly has used image-centric execution paths even for nodes whose main output is a mesh. Confirm the installed app's dispatch contract before relying on optional call arguments such as `node_id` or changing input/output types.
-- The extractor returns PNG bytes so downstream image nodes do not need a temporary file. Confirm that the installed Modly release accepts bytes for image outputs; adapt at the Modly seam if it expects a path or structured image object.
+- Modly's generation call may omit `node_id` from its arguments. Current runners expose the selected model node through `MODEL_NODE_ID` on the generator/environment; preserve that route and the extractor-parameter fallback when dispatching utility nodes.
+- Generation returns an output file path. The front-view helper writes a PNG into the extension output directory and returns its path for downstream image nodes; do not return raw bytes from `generate`.
 - `setup.py` installs CUDA-specific dependencies. Check the user's CUDA/PyTorch compatibility and the Hi3D upstream install instructions before changing versions; avoid installing weights in setup because Modly manages downloads separately.
 - The Flash Attention shim is a compatibility fallback, not the upstream CUDA kernel. It favors availability over speed and may use substantial memory.
 - Large grid resolutions need substantial GPU memory. Preserve explicit cancellation checks and progress callbacks in long inference paths.
