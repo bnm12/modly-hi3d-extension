@@ -212,7 +212,17 @@ class Hi3DRefinerGenerator(BaseGenerator):
             or "hi3d-official/Hi3Dv1.0"
         )
 
+    def _effective_node_id(self) -> str:
+        node_id = (
+            getattr(self, "MODEL_NODE_ID", None)
+            or os.environ.get("MODEL_NODE_ID")
+            or ""
+        )
+        return str(node_id).rsplit("/", 1)[-1]
+
     def is_downloaded(self, variant_id: str = "hi3d-v1-0") -> bool:
+        if self._effective_node_id() == "extract-front-view":
+            return True
         if self.model_dir and (self.model_dir / "transformer_1024" / "model.safetensors").is_file():
             return True
         try:
@@ -401,14 +411,9 @@ class Hi3DRefinerGenerator(BaseGenerator):
         **kwargs,
     ):
         params = params or {}
-        node_id = (
-            getattr(self, "MODEL_NODE_ID", None)
-            or os.environ.get("MODEL_NODE_ID")
-            or kwargs.get("node_id")
-            or params.get("node_id")
-            or ""
-        )
-        node_id = str(node_id).rsplit("/", 1)[-1]
+        node_id = self._effective_node_id() or str(
+            kwargs.get("node_id") or params.get("node_id") or ""
+        ).rsplit("/", 1)[-1]
         is_front_view_node = node_id == "extract-front-view"
         if not is_front_view_node:
             # Older Modly process runners may omit MODEL_NODE_ID from the request.
