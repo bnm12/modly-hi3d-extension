@@ -43,11 +43,21 @@ Connect a front-view image to **Front** and an existing mesh to **Mesh**. Select
 
 The manifest declares a 16 GB VRAM target. The supplied setup installs the Windows CUDA 12.4 PyTorch stack; see [`setup.py`](setup.py) before using a different platform or CUDA configuration.
 
+The included workflow uses the **1536³** Hi3D setting with 25 inference steps and sequential CPU offload enabled. The workflow screenshot and STL preview images below are examples from successful local runs.
+
+## STL resolution comparison
+
+These are preview images of low- and high-resolution STL exports of the same model. They show the difference in surface detail; the STL files themselves are not included.
+
+| Lower-resolution STL preview | Higher-resolution STL preview |
+| --- | --- |
+| ![Lower-resolution STL preview](examples/assets/stl-low-resolution-preview.png) | ![Higher-resolution STL preview](examples/assets/stl-high-resolution-preview.png) |
+
 ## Import the example workflow
 
 Import [`examples/multiview-to-high-res.json`](examples/multiview-to-high-res.json) in Modly's workflow UI. The workflow expects these extensions to be installed in addition to this one:
 
-- Hunyuan3D multi-view (`hunyuan3d-mv`)
+- [Hunyuan3D 2 MV for Modly](https://github.com/open-southeners/modly-hunyuan3d-mv-extension) (`hunyuan3d-mv`)
 - PyMeshLab (`pymeshlab`)
 - Mesh Optimizer (`mesh-optimizer`)
 - Mesh Exporter (`mesh-exporter`)
@@ -61,7 +71,12 @@ Select the input image in the workflow's **Image** node. The example sets the ex
 - [`setup.py`](setup.py) prepares the extension-local Python environment and dependencies.
 - [`AGENTS.md`](AGENTS.md) records Modly documentation links and maintenance gotchas for future contributors.
 - [`examples/`](examples/) contains the importable workflow and its visual assets.
+- [`LICENSE`](LICENSE) covers this extension's original integration code and documentation; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream credits and separate terms.
 
-For Modly's extension contract, see the [developer documentation](https://modly3d.app/docs), [extension catalog](https://modly3d.app/extensions), and upstream [Hi3D v1.0 project](https://github.com/hi3d-official/Hi3Dv1.0).
+## Credits and licenses
+
+Hi3D v1.0 is developed by [hi3d-official](https://github.com/hi3d-official/Hi3Dv1.0). Its implementation and weights are covered by the [Hi3D Open License Agreement v1.0](https://github.com/hi3d-official/Hi3Dv1.0/blob/main/LICENSE), which is separate from this extension's MIT license. Commercial integrations must follow Hi3D's attribution requirements, including displaying **Powered by Hi3D 1.0** with a link to [hi3d.ai](https://hi3d.ai/). The example workflow also uses [Hunyuan3D 2 MV for Modly](https://github.com/open-southeners/modly-hunyuan3d-mv-extension); its code, weights, and license are separate. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for details.
+
+For Modly's extension contract, see the [developer documentation](https://modly3d.app/docs), [publish checklist](https://modly3d.app/docs/publish), and [extension catalog](https://modly3d.app/extensions).
 
 Model weights, local environments, and generated outputs are not stored in this repository.

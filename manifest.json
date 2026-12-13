@@ -1,7 +1,7 @@
 {
   "id": "hi3d-v1-mesh-refiner",
   "name": "Hi3D v1.0 Mesh Refiner",
-  "author": "Community",
+  "author": "bnm12",
   "version": "1.1.0",
   "type": "model",
   "vram_gb": 16,
