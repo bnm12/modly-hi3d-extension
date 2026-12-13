@@ -212,7 +212,17 @@ class Hi3DRefinerGenerator(BaseGenerator):
             or "hi3d-official/Hi3Dv1.0"
         )
 
+    def _effective_node_id(self) -> str:
+        node_id = (
+            getattr(self, "MODEL_NODE_ID", None)
+            or os.environ.get("MODEL_NODE_ID")
+            or ""
+        )
+        return str(node_id).rsplit("/", 1)[-1]
+
     def is_downloaded(self, variant_id: str = "hi3d-v1-0") -> bool:
+        if self._effective_node_id() == "extract-front-view":
+            return True
         if self.model_dir and (self.model_dir / "transformer_1024" / "model.safetensors").is_file():
             return True
         try:
@@ -276,7 +286,7 @@ class Hi3DRefinerGenerator(BaseGenerator):
         )
 
     def _extract_front_view(self, model_input, params):
-        """Select one cell from a multi-view sheet and return a PNG for downstream nodes."""
+        """Select a view cell and save it as an image for downstream workflow nodes."""
         image = self._load_image(model_input)
         layout = str(params.get("layout", "auto"))
         position_names = ("first", "second", "third", "fourth", "fifth", "sixth")
@@ -288,7 +298,7 @@ class Hi3DRefinerGenerator(BaseGenerator):
 
         if layout == "auto":
             ratio = image.width / max(image.height, 1)
-            layout = "horizontal_strip" if ratio >= 2.5 else "vertical_strip" if ratio <= 0.4 else "grid_2x2"
+            layout = "horizontal_strip" if ratio >= 1.5 else "vertical_strip" if ratio <= 0.67 else "grid_2x2"
         if layout == "single":
             rows, columns = 1, 1
         elif layout == "grid_2x2":
@@ -329,9 +339,11 @@ class Hi3DRefinerGenerator(BaseGenerator):
                     x0, y0, x1, y1 = contrast_bounds
                     bounds = (max(0, x0-margin), max(0, y0-margin), min(cell.width, x1+margin), min(cell.height, y1+margin))
                 cell = rgba.crop(bounds)
-        output = io.BytesIO()
-        cell.save(output, format="PNG")
-        return output.getvalue()
+        output_dir = (self.workspace_dir or Path(os.path.abspath(__file__)).parent) / "outputs"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        output_path = output_dir / ("hi3d_front_" + uuid.uuid4().hex[:8] + ".png")
+        cell.save(output_path, format="PNG")
+        return str(output_path)
     
     def _find_mesh_path(self, obj):
         if isinstance(obj, dict) and obj.get("mesh_path"):
@@ -399,8 +411,14 @@ class Hi3DRefinerGenerator(BaseGenerator):
         **kwargs,
     ):
         params = params or {}
-        node_id = kwargs.get("node_id") or params.get("node_id")
-        if node_id == "extract-front-view":
+        node_id = self._effective_node_id() or str(
+            kwargs.get("node_id") or params.get("node_id") or ""
+        ).rsplit("/", 1)[-1]
+        is_front_view_node = node_id == "extract-front-view"
+        if not is_front_view_node:
+            # Older Modly process runners may omit MODEL_NODE_ID from the request.
+            is_front_view_node = "layout" in params and "view_position" in params
+        if is_front_view_node:
             return self._extract_front_view(model_input, params)
         mesh_path = (
             self._find_mesh_path(params)
