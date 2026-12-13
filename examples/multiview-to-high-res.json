@@ -1,0 +1,234 @@
+{
+  "id": "70f76a67-2d1f-4203-b954-bb338c9bf25e",
+  "name": "Multiview to high-res",
+  "description": "",
+  "nodes": [
+    {
+      "id": "93768e7d-e6fb-402d-b80f-af31934edaa7",
+      "type": "extensionNode",
+      "position": {
+        "x": 1845.9619444002412,
+        "y": 579.1905134557145
+      },
+      "data": {
+        "extensionId": "hi3d-v1-mesh-refiner/refine-mesh",
+        "enabled": true,
+        "params": {
+          "resolution": "1536"
+        }
+      },
+      "measured": {
+        "width": 336,
+        "height": 270
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "d7b45861-0f58-4978-8c76-2c348b643c18",
+      "type": "outputNode",
+      "position": {
+        "x": 2965.2947507804133,
+        "y": 580.5609424574175
+      },
+      "data": {
+        "enabled": true,
+        "params": {}
+      },
+      "measured": {
+        "width": 224,
+        "height": 115
+      },
+      "selected": true,
+      "dragging": false
+    },
+    {
+      "id": "76cefb13-551b-4770-9e4b-fd58c50b7bda",
+      "type": "extensionNode",
+      "position": {
+        "x": 2966.121879087364,
+        "y": 731.8659212740323
+      },
+      "data": {
+        "extensionId": "mesh-exporter/export",
+        "enabled": true,
+        "params": {
+          "export_format": "stl"
+        }
+      },
+      "measured": {
+        "width": 322,
+        "height": 162
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "1804f2a0-5f4d-4e1e-9989-d47c9d7025f0",
+      "type": "extensionNode",
+      "position": {
+        "x": 2629.7491350714354,
+        "y": 578.8783479721911
+      },
+      "data": {
+        "extensionId": "mesh-optimizer/optimize",
+        "enabled": true,
+        "params": {
+          "target_faces": 50000
+        }
+      },
+      "measured": {
+        "width": 294,
+        "height": 128
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "1e272924-8c84-4e3e-8e85-ddf7eaa3cb8b",
+      "type": "extensionNode",
+      "position": {
+        "x": 2241.1869718259604,
+        "y": 578.0051745716395
+      },
+      "data": {
+        "extensionId": "pymeshlab/pymeshlab",
+        "enabled": true,
+        "params": {
+          "preset": "print_ready"
+        }
+      },
+      "measured": {
+        "width": 331,
+        "height": 233
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "c9815a1e-b5fd-4cf8-90bb-c94fc3f798ae",
+      "type": "extensionNode",
+      "position": {
+        "x": 1356.6623170671605,
+        "y": 690.6445432427995
+      },
+      "data": {
+        "extensionId": "hunyuan3d-mv/generate",
+        "enabled": true,
+        "params": {}
+      },
+      "measured": {
+        "width": 375,
+        "height": 269
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "1436f8a5-7e6a-4e00-b3ec-bb7f66296b11",
+      "type": "imageNode",
+      "position": {
+        "x": 1085.105389495604,
+        "y": 584.1173883755009
+      },
+      "data": {
+        "enabled": true,
+        "params": {},
+        "showInGenerate": true
+      },
+      "measured": {
+        "width": 124,
+        "height": 136
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "f7008f11-0ab7-40cf-b5e9-c7283a420e15",
+      "type": "extensionNode",
+      "position": {
+        "x": 1381.3120824208524,
+        "y": 399.50671107701686
+      },
+      "data": {
+        "extensionId": "hi3d-v1-mesh-refiner/extract-front-view",
+        "enabled": true,
+        "params": {}
+      },
+      "measured": {
+        "width": 320,
+        "height": 233
+      },
+      "selected": false,
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "type": "workflowEdge",
+      "source": "1804f2a0-5f4d-4e1e-9989-d47c9d7025f0",
+      "sourceHandle": "output",
+      "target": "d7b45861-0f58-4978-8c76-2c348b643c18",
+      "id": "xy-edge__1804f2a0-5f4d-4e1e-9989-d47c9d7025f0output-d7b45861-0f58-4978-8c76-2c348b643c18"
+    },
+    {
+      "type": "workflowEdge",
+      "source": "1804f2a0-5f4d-4e1e-9989-d47c9d7025f0",
+      "sourceHandle": "output",
+      "target": "76cefb13-551b-4770-9e4b-fd58c50b7bda",
+      "targetHandle": "input-0",
+      "id": "xy-edge__1804f2a0-5f4d-4e1e-9989-d47c9d7025f0output-76cefb13-551b-4770-9e4b-fd58c50b7bdainput-0"
+    },
+    {
+      "type": "workflowEdge",
+      "source": "1e272924-8c84-4e3e-8e85-ddf7eaa3cb8b",
+      "sourceHandle": "output",
+      "target": "1804f2a0-5f4d-4e1e-9989-d47c9d7025f0",
+      "targetHandle": "input-0",
+      "id": "xy-edge__1e272924-8c84-4e3e-8e85-ddf7eaa3cb8boutput-1804f2a0-5f4d-4e1e-9989-d47c9d7025f0input-0"
+    },
+    {
+      "type": "workflowEdge",
+      "source": "93768e7d-e6fb-402d-b80f-af31934edaa7",
+      "sourceHandle": "output",
+      "target": "1e272924-8c84-4e3e-8e85-ddf7eaa3cb8b",
+      "targetHandle": "input-0",
+      "id": "xy-edge__93768e7d-e6fb-402d-b80f-af31934edaa7output-1e272924-8c84-4e3e-8e85-ddf7eaa3cb8binput-0"
+    },
+    {
+      "type": "workflowEdge",
+      "source": "c9815a1e-b5fd-4cf8-90bb-c94fc3f798ae",
+      "sourceHandle": "output",
+      "target": "93768e7d-e6fb-402d-b80f-af31934edaa7",
+      "targetHandle": "input-1",
+      "id": "xy-edge__c9815a1e-b5fd-4cf8-90bb-c94fc3f798aeoutput-93768e7d-e6fb-402d-b80f-af31934edaa7input-1",
+      "selected": false
+    },
+    {
+      "type": "workflowEdge",
+      "source": "1436f8a5-7e6a-4e00-b3ec-bb7f66296b11",
+      "target": "c9815a1e-b5fd-4cf8-90bb-c94fc3f798ae",
+      "targetHandle": "input-0",
+      "id": "xy-edge__1436f8a5-7e6a-4e00-b3ec-bb7f66296b11-c9815a1e-b5fd-4cf8-90bb-c94fc3f798aeinput-0",
+      "selected": false
+    },
+    {
+      "type": "workflowEdge",
+      "source": "1436f8a5-7e6a-4e00-b3ec-bb7f66296b11",
+      "target": "f7008f11-0ab7-40cf-b5e9-c7283a420e15",
+      "targetHandle": "input-0",
+      "id": "xy-edge__1436f8a5-7e6a-4e00-b3ec-bb7f66296b11-f7008f11-0ab7-40cf-b5e9-c7283a420e15input-0"
+    },
+    {
+      "type": "workflowEdge",
+      "source": "f7008f11-0ab7-40cf-b5e9-c7283a420e15",
+      "sourceHandle": "output",
+      "target": "93768e7d-e6fb-402d-b80f-af31934edaa7",
+      "targetHandle": "input-0",
+      "id": "xy-edge__f7008f11-0ab7-40cf-b5e9-c7283a420e15output-93768e7d-e6fb-402d-b80f-af31934edaa7input-0"
+    }
+  ],
+  "createdAt": "2026-12-10T00:02:51.103Z",
+  "updatedAt": "2026-12-13T12:57:36.529Z"
+}
+
