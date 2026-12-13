@@ -45,13 +45,16 @@ The manifest declares a 16 GB VRAM target. The supplied setup installs the Windo
 
 The included workflow uses the **1536³** Hi3D setting with 25 inference steps and sequential CPU offload enabled. The workflow screenshot and STL preview images below are examples from successful local runs.
 
-## STL resolution comparison
+## From multi-view strip to refined STL
 
-These are preview images of low- and high-resolution STL exports of the same model. They show the difference in surface detail; the STL files themselves are not included.
+The multi-view generator uses the turnaround strip to create the initial, lower-resolution mesh. Hi3D then refines that mesh using the extracted front reference, producing the higher-resolution result. The STL previews are separate illustrative examples; the STL files themselves are not included.
 
-| Lower-resolution STL preview | Higher-resolution STL preview |
+| 1. Generate the initial mesh | 2. Refine with the front reference |
 | --- | --- |
-| ![Lower-resolution STL preview](examples/assets/stl-low-resolution-preview.png) | ![Higher-resolution STL preview](examples/assets/stl-high-resolution-preview.png) |
+| ![Four-view input strip](examples/assets/dwarf-multiview.jpg) | ![Extracted front-view reference](examples/assets/dwarf-front-view.jpg) |
+| **Hunyuan3D MV** creates the low-resolution mesh from the strip above. | **Hi3D** takes the front reference above together with the low-resolution mesh from the first stage. |
+| ↓ Low-resolution STL preview | ↓ High-resolution STL preview |
+| ![Low-resolution STL preview](examples/assets/stl-low-resolution-preview.png) | ![High-resolution STL preview](examples/assets/stl-high-resolution-preview.png) |
 
 ## Import the example workflow
 
