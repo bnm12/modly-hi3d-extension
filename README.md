@@ -10,11 +10,7 @@ The included [Multiview to high-res workflow](examples/multiview-to-high-res.jso
 
 ![Modly workflow with a four-view input and the correctly extracted front view](examples/assets/workflow-overview.png)
 
-The image below shows the source sheet and its corresponding single front view:
-
-| Four-view input | Front-view reference |
-| --- | --- |
-| ![Four-view character sheet](examples/assets/dwarf-multiview.jpg) | ![Matching single front view](examples/assets/dwarf-front-view.jpg) |
+The single table below shows the source sheet and extracted front view alongside the low- and high-resolution mesh examples.
 
 ## Install
 
