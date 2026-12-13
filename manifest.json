@@ -1,0 +1,205 @@
+{
+  "id": "hi3d-v1-mesh-refiner",
+  "name": "Hi3D v1.0 Mesh Refiner",
+  "author": "Community",
+  "version": "1.1.0",
+  "type": "model",
+  "vram_gb": 16,
+  "generator_class": "Hi3DRefinerGenerator",
+  "description": "Refines a coarse 3D mesh into high-resolution geometry conditioned on a front reference image, with a helper block to extract the front view from multi-view sheets.",
+  "tags": [
+    "mesh-refinement",
+    "image-to-3d",
+    "multi-view"
+  ],
+  "nodes": [
+    {
+      "id": "refine-mesh",
+      "name": "Refine Mesh (Hi3D)",
+      "input": "image",
+      "inputs": [
+        "image",
+        "mesh"
+      ],
+      "input_labels": [
+        "Front",
+        "Mesh"
+      ],
+      "output": "mesh",
+      "hf_repo": "hi3d-official/Hi3Dv1.0",
+      "download_check": "transformer_1024/model.safetensors",
+      "params_schema": [
+        {
+          "id": "resolution",
+          "label": "Grid Resolution",
+          "type": "select",
+          "default": "1024",
+          "options": [
+            {
+              "value": "512",
+              "label": "512³ (Fast / Lower VRAM)"
+            },
+            {
+              "value": "1024",
+              "label": "1024³ (High Detail)"
+            },
+            {
+              "value": "1536",
+              "label": "1536³ (Ultra Detail / High VRAM)"
+            }
+          ],
+          "tooltip": "Sparse voxel grid resolution for geometry extraction."
+        },
+        {
+          "id": "num_inference_steps",
+          "label": "Inference Steps",
+          "type": "int",
+          "default": 25,
+          "min": 5,
+          "max": 50,
+          "tooltip": "Number of diffusion denoising steps."
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "type": "int",
+          "default": 0,
+          "min": 0,
+          "max": 2147483647,
+          "tooltip": "Random seed for deterministic generation."
+        },
+        {
+          "id": "cpu_offload",
+          "label": "Sequential CPU Offload",
+          "type": "select",
+          "default": "true",
+          "options": [
+            {
+              "value": "true",
+              "label": "Enabled (Lower VRAM)"
+            },
+            {
+              "value": "false",
+              "label": "Disabled (Faster / More VRAM)"
+            }
+          ],
+          "tooltip": "Offloads model components to CPU RAM between steps to reduce VRAM usage."
+        }
+      ]
+    },
+    {
+      "id": "extract-front-view",
+      "name": "Extract Front View",
+      "input": "image",
+      "output": "image",
+      "params_schema": [
+        {
+          "id": "layout",
+          "label": "Input Layout",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto-detect"
+            },
+            {
+              "value": "grid_2x2",
+              "label": "2x2 Grid (Front top-left)"
+            },
+            {
+              "value": "horizontal_strip",
+              "label": "Horizontal Strip (Left to right)"
+            },
+            {
+              "value": "vertical_strip",
+              "label": "Vertical Strip (Top to bottom)"
+            },
+            {
+              "value": "single",
+              "label": "Single Image"
+            }
+          ],
+          "tooltip": "Layout of the multi-view input image. Auto uses the image aspect ratio to choose a grid or strip layout."
+        },
+        {
+          "id": "view_position",
+          "label": "View Slot",
+          "type": "select",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "1st (Front / Top-left)"
+            },
+            {
+              "value": "second",
+              "label": "2nd (Top-right / View 2)"
+            },
+            {
+              "value": "third",
+              "label": "3rd (Bottom-left / View 3)"
+            },
+            {
+              "value": "fourth",
+              "label": "4th (Bottom-right / View 4)"
+            },
+            {
+              "value": "fifth",
+              "label": "5th (Strip View 5)"
+            },
+            {
+              "value": "sixth",
+              "label": "6th (Strip View 6)"
+            }
+          ],
+          "tooltip": "Which view cell to extract from the multi-view image."
+        },
+        {
+          "id": "strip_count",
+          "label": "Strip Slices",
+          "type": "int",
+          "default": 0,
+          "min": 0,
+          "max": 12,
+          "show_if": {
+            "layout": [
+              "horizontal_strip",
+              "vertical_strip"
+            ]
+          },
+          "tooltip": "Number of equal slices for strip layouts. Set to 0 to detect views automatically."
+        },
+        {
+          "id": "crop_to_subject",
+          "label": "Tight Crop Subject",
+          "type": "select",
+          "default": "true",
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No (Keep raw cell)"
+            }
+          ],
+          "tooltip": "Crops around the foreground subject inside the extracted view with the configured margin."
+        },
+        {
+          "id": "padding_percent",
+          "label": "Subject Margin (%)",
+          "type": "int",
+          "default": 5,
+          "min": 0,
+          "max": 40,
+          "show_if": {
+            "crop_to_subject": "true"
+          },
+          "tooltip": "Margin added around the cropped subject as a percentage of its larger dimension."
+        }
+      ]
+    }
+  ]
+}
