@@ -288,7 +288,7 @@ class Hi3DRefinerGenerator(BaseGenerator):
 
         if layout == "auto":
             ratio = image.width / max(image.height, 1)
-            layout = "horizontal_strip" if ratio >= 2.5 else "vertical_strip" if ratio <= 0.4 else "grid_2x2"
+            layout = "horizontal_strip" if ratio >= 1.5 else "vertical_strip" if ratio <= 0.67 else "grid_2x2"
         if layout == "single":
             rows, columns = 1, 1
         elif layout == "grid_2x2":

@@ -153,7 +153,11 @@
       "data": {
         "extensionId": "hi3d-v1-mesh-refiner/extract-front-view",
         "enabled": true,
-        "params": {}
+        "params": {
+          "layout": "horizontal_strip",
+          "view_position": "first",
+          "strip_count": 4
+        }
       },
       "measured": {
         "width": 320,
